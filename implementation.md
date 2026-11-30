@@ -21,3 +21,9 @@
 ## Commenting
 
 Place a short comment beside the conditional update to explain which retry or race it handles. Explain the boundary between the committed response and the lost-response simulation. Name the user-visible invariant when a test covers a regression. Use descriptive controls and function names for routine operations. Record acceptance evidence and remaining limitations in the README.
+
+## 4. Reload a pending visitor check-in offline
+
+- Build a versioned worker alongside the local Vue bundle. Cache only the generic HTML, CSS and JavaScript. A changed shell or worker must produce a new cache version. Clean up only obsolete entries owned by this deployment.
+- Serve an offline visitor navigation from this shell after its first successful installation. Let staff/display navigations, live queue reads and all commands continue to the server. Keep the booking code in tab-scoped session storage until confirmation or explicit clearing.
+- In host Chrome install the worker, lose a committed response, stop the isolated server, reload the visitor page, and verify that the pending code survives without claiming a ticket. Restart and retry. Assert one waiting ticket. Clear locally retained input on the shared-device path.

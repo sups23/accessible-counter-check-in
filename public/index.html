@@ -21,6 +21,8 @@
       <input id="code" v-model.trim="code" required maxlength="24" aria-describedby="hint" autocomplete="off">
       <button :disabled="busy">Check in or retrieve ticket</button>
     </form>
+    <button v-if="pending && !busy" type="button" @click="forget">Forget pending code</button>
+    <p v-if="offlineReady">This visitor page can reopen offline in this tab. A connection is required to confirm a ticket.</p>
     <article v-if="receipt" tabindex="-1" ref="receiptBox" aria-labelledby="receipt-title">
       <h2 id="receipt-title">Your ticket {{ receipt.ticket }}</h2>
       <p>{{ descriptions[receipt.state] }}</p>

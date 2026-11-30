@@ -15,3 +15,7 @@ The failure to demonstrate is a lost check-in response. The server has issued a 
 ## Acceptance and demo
 
 From a loaded visitor page submit the synthetic appointment with the lost-response simulation enabled, retry, then compare ticket identities and staff queue length. Call, miss and recall that ticket. Its alias appears only while called on the public screen. Aim for under three minutes once the server is ready. The local staff route is a demo operator console. A deployed service would need staff authentication and booking-code rate limits. A human screen-reader session and feedback remain separate release evidence.
+
+## Offline visitor release
+
+After an initial online visit the visitor shell can reopen without the counter server. A retained pending code lets the visitor resume the same booking after connectivity returns. Only the server may confirm a ticket. The browser caches static assets and provides a way to forget the pending code on a shared terminal.

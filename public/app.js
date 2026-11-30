@@ -21,11 +21,16 @@ createApp({
             labels: {call: 'Call', miss: 'Mark missed', recall: 'Recall', serve: 'Mark served'},
             actions: {waiting: ['call'], called: ['miss', 'serve'], missed: ['recall'], served: []},
             code: sessionStorage.getItem('pendingBooking') || '', rows: [], status: '', error: '', notice: '',
+            offlineReady: false, pending: !!sessionStorage.getItem('pendingBooking'),
             simulate: false, busy: false, readVersion: 0, pendingRead: null, loaded: false, receipt: null, timer: null
         };
     },
     mounted() {
         document.title = this.titles[view] + ' · Counter one';
+        if (view === 'visitor' && 'serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready)
+                .then(() => { this.offlineReady = true; }).catch(() => { this.offlineReady = false; });
+        }
         if (view !== 'visitor') {
             this.refresh();
             this.timer = setInterval(() => this.refresh(), 2500);
@@ -35,6 +40,15 @@ createApp({
     },
     beforeUnmount() {clearInterval(this.timer);},
     methods: {
+        forget() {
+            sessionStorage.removeItem('pendingBooking');
+            this.pending = false;
+            this.code = '';
+            this.receipt = null;
+            this.error = '';
+            this.status = 'Booking code cleared from this tab.';
+            nextTick(() => document.getElementById('code').focus());
+        },
         async submit() {
             if (this.busy) return;
             this.busy = true;
@@ -42,6 +56,7 @@ createApp({
             this.status = '';
             this.receipt = null;
             sessionStorage.setItem('pendingBooking', this.code);
+            this.pending = true;
             try {
                 const result = await request('checkin', {code: this.code});
                 // Only discard the reply after the server has committed a real ticket.
@@ -50,6 +65,7 @@ createApp({
                     throw new TypeError('Lost confirmation');
                 }
                 this.receipt = result;
+                this.pending = false;
                 sessionStorage.removeItem('pendingBooking');
                 this.status = 'Check-in confirmed.';
                 await nextTick();

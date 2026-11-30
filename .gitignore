@@ -1,3 +1,4 @@
 /node_modules/
 /public/vue.js
 /data/
+/public/sw.js
