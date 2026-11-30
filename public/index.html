@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Counter one · Appointment desk</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><strong>Counter one</strong><nav aria-label="Service views">
+  <a href="?view=visitor">Visitor</a><a href="?view=staff">Staff</a><a href="?view=display">Public display</a>
+</nav></header>
+<main id="main" tabindex="-1" v-cloak>
+  <p class="section">APPOINTMENT DESK</p>
+  <h1>{{ titles[view] }}</h1>
+  <p class="status" role="status" aria-atomic="true">{{ status || notice }}</p>
+  <p class="error" role="alert">{{ error }}</p>
+  <template v-if="view === 'visitor'">
+    <form @submit.prevent="submit">
+      <label for="code">Booking code</label>
+      <p id="hint">Enter the code printed on your appointment slip.</p>
+      <input id="code" v-model.trim="code" required maxlength="24" aria-describedby="hint" autocomplete="off">
+      <button :disabled="busy">Check in or retrieve ticket</button>
+    </form>
+    <article v-if="receipt" tabindex="-1" ref="receiptBox" aria-labelledby="receipt-title">
+      <h2 id="receipt-title">Your ticket {{ receipt.ticket }}</h2>
+      <p>{{ descriptions[receipt.state] }}</p>
+    </article>
+    <details><summary>Demo fixtures</summary><p>Use booking code OAK-714 or ELM-528.</p>
+      <label><input type="checkbox" v-model="simulate"> Simulate one lost confirmation</label>
+    </details>
+  </template>
+  <template v-else-if="view === 'staff'">
+    <p>Call visitors to counter one. Mark a call as missed if the visitor is away.</p>
+    <button @click="refresh" :disabled="busy">Refresh queue</button>
+    <ul><li v-for="row in rows" :key="row.ticket">
+      <strong>{{ row.ticket }}</strong> · {{ row.state }}
+      <div><button v-for="action in actions[row.state]" :key="action" :disabled="busy" @click="change(row,action)" :aria-label="labels[action]+' '+row.ticket">{{ labels[action] }}</button></div>
+    </li></ul><p v-if="loaded && !rows.length">No checked-in visitors.</p>
+  </template>
+  <template v-else>
+    <p>When your ticket appears, please go to counter one.</p>
+    <div role="status" aria-atomic="true">
+      <ul><li v-for="ticket in rows" :key="ticket"><strong>{{ ticket }}</strong> · Counter one</li></ul>
+      <p v-if="loaded && !rows.length">No tickets are being called.</p>
+    </div>
+  </template>
+</main><noscript>Enable JavaScript to use the appointment desk.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "counter-check-in",
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "vue": "^3.5.0" }
+}

@@ -1,0 +1,13 @@
+:root {color-scheme:light; font: 112%/1.55 system-ui,sans-serif; color:#18352d; background:#f7f8f2}
+* {box-sizing:border-box} body {margin:0} [v-cloak]{display:none}
+header,main {max-width:60rem; margin:auto; padding:1.5rem clamp(1rem,5vw,4rem)}
+header {border-bottom:2px solid #38624d; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem}
+nav {display:flex; flex-wrap:wrap; gap:1rem} a,summary {color:#14553d}
+main {min-height:70vh} h1 {font: bold clamp(2.2rem,6vw,4rem)/1.1 Georgia,serif; margin:.25em 0}
+.section {font-size:.8rem; letter-spacing:.12em; font-weight:700}
+label {display:block; font-weight:650} p {max-width:47rem}
+button,input {font:inherit} button {border:0; background:#20553f; color:white; padding:.65rem 1rem; margin:.3em .5em .3em 0; cursor:pointer; border-radius:.25em}
+button:disabled {opacity:.65} input:not([type=checkbox]) {display:block; width:min(100%,21rem); padding:.6rem; margin-bottom:.65rem; border:1.5px solid #426450}
+:focus-visible,article:focus {outline:3px solid #875300; outline-offset:4px}
+ul {list-style:none; padding:0} li,article,details {border-top:1px solid #8fa79a; padding:1rem 0; margin-top:1rem}
+.error {color:#891d1d; font-weight:600} .skip {position:absolute; left:-9999px} .skip:focus {left:1rem; top:1rem; background:white}

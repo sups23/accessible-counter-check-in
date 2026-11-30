@@ -4,7 +4,7 @@
 
 - Seed two synthetic booking codes and stable public aliases in a local SQLite file outside the document root. A fresh file must start with two pending bookings.
 - Implement check-in as one atomic conditional update from booked to waiting. Replays return the ticket and current state, including after a clerk has called it. Reject unknown codes with an actionable message.
-- Expose staff and public reads separately. The public projection includes called aliases only. Each action has one allowed source and destination; stale or repeated transitions return conflict and leave the queue unchanged.
+- Expose staff and public reads separately. The public projection includes called aliases only. Each action has one allowed source and destination; check the monotonic revision as well as the expected state so an old missed-call request cannot undo a recall. Stale or repeated transitions return conflict and leave the queue unchanged.
 - Verify by issuing duplicate check-ins, moving through call/miss/recall and inspecting the public projection before and after each change.
 
 ## 2. Provide three accessible views
